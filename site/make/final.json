@@ -110,7 +110,7 @@
  },
  "method": [
   "How it was measured: one laptop with an Intel Core i7-1265U (12 threads), 32 GB of memory and Windows 11, in December 2026. Another computer will give other times, and the order may change.",
-  "Time is by stopwatch, from starting the command to its end. Memory is the highest total for the command and everything it started. [runs] Runs that failed or that our script cut short are not counted. The films show the same scene, with small differences in lettering and movement. HyperFrames ran without the graphics chip in its browser, because that kept crashing on this laptop. Revideo used its FFmpeg export, because its faster one wrote empty files here.",
+  "Time is by stopwatch, from starting the command to its end. Memory is the highest total for the command and everything it started. [runs] Runs that failed or that our script cut short are not counted. The films show the same scene, with small differences in lettering and movement. HyperFrames ran without the graphics chip in its browser, because that kept crashing on this laptop. Revideo used its FFmpeg export, because its faster one wrote empty files here. The race and the heavy film used ArcX 0.1.0, and the stress tests used 0.1.1.",
   "ArcX and Mica Studio are made by the same person, the owner of this site. This comparison was made by ArcX’s maker and not by an independent tester.",
   "The forest clip, also seen in the editor picture, is from Big Buck Bunny © Blender Foundation, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Product names belong to their owners. Typeface: Epilogue, SIL Open Font License."
  ]
