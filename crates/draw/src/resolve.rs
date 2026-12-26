@@ -41,23 +41,23 @@ pub fn clips_at<'a>(project: &'a Project, t: f64) -> Vec<Item<'a>> {
     let mut out = Vec::new();
     for (n, track) in project.tracks.iter().enumerate().filter(|(_, t)| !t.hidden) {
         let from = out.len();
-        for clip in track.clips.iter().filter(|c| c.has_picture() || c.kind == "adjust" && c.hidden != Some(true)) {
-            if t >= clip.start && t < clip.end() {
-                let handover = clip.transition.as_ref().and_then(|m| Some((m, before(track, clip)?)));
-                match handover {
-                    Some((m, previous)) if t < clip.start + length(m, 0.5) => {
-                        let p = ease(m.ease.as_deref().unwrap_or("inOut"), ((t - clip.start) / length(m, 0.5)) as f32);
-                        let mut a = item(previous, previous.duration - 1e-4 + (t - clip.start), fw, fh, true);
-                        let mut b = item(clip, t - clip.start, fw, fh, true);
-                        hand_over(&m.kind, p, &mut a, &mut b, fw, fh);
-                        out.extend([a, b]);
-                    }
-                    _ => out.push(item(clip, t - clip.start, fw, fh, false)),
+        // The time comes first: it rules out nearly every clip of a long film.
+        let shown = |c: &&Clip| t >= c.start && t < c.end() && (c.has_picture() || c.kind == "adjust" && c.hidden != Some(true));
+        for clip in track.clips.iter().filter(shown) {
+            let handover = clip.transition.as_ref().and_then(|m| Some((m, before(track, clip)?)));
+            match handover {
+                Some((m, previous)) if t < clip.start + length(m, 0.5) => {
+                    let p = ease(m.ease.as_deref().unwrap_or("inOut"), ((t - clip.start) / length(m, 0.5)) as f32);
+                    let mut a = item(previous, previous.duration - 1e-4 + (t - clip.start), fw, fh, true);
+                    let mut b = item(clip, t - clip.start, fw, fh, true);
+                    hand_over(&m.kind, p, &mut a, &mut b, fw, fh);
+                    out.extend([a, b]);
                 }
+                _ => out.push(item(clip, t - clip.start, fw, fh, false)),
             }
         }
         let view = project.tracks[n + 1..].iter().filter(|t| !t.hidden).flat_map(|t| &t.clips)
-            .find(|c| c.kind == "camera" && c.hidden != Some(true) && t >= c.start && t < c.end()).map(|c| view(c, t - c.start, fw, fh));
+            .find(|c| t >= c.start && t < c.end() && c.kind == "camera" && c.hidden != Some(true)).map(|c| view(c, t - c.start, fw, fh));
         for i in &mut out[from..] { i.space.view = view; flatten(i, fw, fh); }
     }
     out.retain(|i| i.opacity > 0.002 && i.scale > 0.0005 && i.wipe > 0.0);

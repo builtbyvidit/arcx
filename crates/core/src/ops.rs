@@ -5,6 +5,7 @@
 
 use crate::project::{self, Clip, Issue, Project, Track};
 use serde_json::{json, Map, Value};
+use std::collections::HashSet;
 
 pub const OPS: &[(&str, &str)] = &[
     ("add", "{track, clip}: put a clip on a track; the track is made if it does not exist"),
@@ -48,6 +49,13 @@ fn check(p: &Project, clip: &Value, path: &str) -> Result<(), Vec<Issue>> {
     if issues.is_empty() { Ok(()) } else { Err(issues) }
 }
 
+/// The first name of the form "text7" that no track or clip has.
+fn free_id(p: &Project, stem: &str) -> String {
+    let used: HashSet<&str> = p.tracks.iter().flat_map(|t| std::iter::once(&t.id).chain(t.clips.iter().map(|c| &c.id)))
+        .map(String::as_str).filter(|id| id.starts_with(stem)).collect();
+    (1..).map(|n| format!("{stem}{n}")).find(|id| !used.contains(id.as_str())).expect("endless range")
+}
+
 fn merge(target: &mut Map<String, Value>, props: &Map<String, Value>) {
     for (k, v) in props {
         if v.is_null() { target.remove(k); } else { target.insert(k.clone(), v.clone()); }
@@ -78,9 +86,18 @@ fn one(mut p: Project, op: &Value, n: usize) -> Result<Project, Vec<Issue>> {
             map.entry("start").or_insert(json!(0));
             check(&p, &clip, &format!("ops[{n}].clip"))?;
             let track = op["track"].as_str().unwrap_or("");
+            // The rest of the project is already checked, so a clip that joins an existing
+            // track needs only a name. Reading everything again made long edits very slow.
+            let at = if track.is_empty() { p.tracks.len().checked_sub(1) } else { p.tracks.iter().position(|t| t.id == track) };
+            let id = clip["id"].as_str().unwrap_or("").to_string();
+            let taken = !id.is_empty() && p.tracks.iter().any(|t| t.id == id || t.clips.iter().any(|c| c.id == id));
+            if let (Some(at), false) = (at, taken) {
+                if id.is_empty() { clip["id"] = json!(free_id(&p, clip["type"].as_str().unwrap_or("clip"))); }
+                p.tracks[at].clips.push(serde_json::from_value(clip).map_err(|e| issue(n, e.to_string(), ""))?);
+                return Ok(p);
+            }
             let mut value = serde_json::to_value(&p).expect("project is plain data");
             let tracks = value["tracks"].as_array_mut().expect("tracks is a list");
-            let at = if track.is_empty() { tracks.len().checked_sub(1) } else { p.tracks.iter().position(|t| t.id == track) };
             match at {
                 Some(at) => tracks[at]["clips"].as_array_mut().expect("clips is a list").push(clip),
                 None => tracks.push(json!({"id": track, "clips": [clip]})),
@@ -138,7 +155,7 @@ fn one(mut p: Project, op: &Value, n: usize) -> Result<Project, Vec<Issue>> {
             trim(&mut left, clip.start, t).and_then(|_| trim(&mut right, t, clip.end())).map_err(|e| issue(n, e, ""))?;
             (left.exit, left.fade_out, right.enter, right.transition, right.fade_in) = (None, None, None, None, None);
             let stem = clip.id.trim_end_matches(|c: char| c.is_ascii_digit()).to_string();
-            right.id = (1..).map(|k| format!("{stem}{k}")).find(|c| p.find(c).is_none()).expect("endless range");
+            right.id = free_id(&p, &stem);
             p.tracks[ti].clips.splice(ci..=ci, [left, right]);
         }
         "addTrack" => {
@@ -266,6 +283,20 @@ mod tests {
         assert!(e[0].path.starts_with("ops[1]") && e[0].fix.contains("opacity"));
         for bad in [json!([{"op": "split", "id": "video1", "t": 99}]), json!([{"op": "set", "id": "nope", "props": {}}]), json!([{"op": "fly"}]), json!([{}])] {
             assert!(run(&p, bad).is_err());
+        }
+    }
+
+    #[test]
+    fn adding_a_clip_gives_the_same_project_as_reading_it_from_a_file() {
+        let clips = [json!({"type": "text", "text": "a", "duration": 1}), json!({"id": "text2", "type": "text", "text": "b", "start": 1, "duration": 1}),
+            json!({"type": "text", "text": "c", "start": 2, "duration": 1}), json!({"id": "", "type": "video", "src": "b.mp4", "start": 20, "duration": 1})];
+        let ops: Vec<Value> = clips.iter().map(|c| json!({"op": "add", "track": "v", "clip": c})).collect();
+        let added = apply(&start(), &ops).unwrap();
+        assert_eq!(added.tracks[0].clips[2..].iter().map(|c| c.id.as_str()).collect::<Vec<_>>(), ["text1", "text2", "text3", "video3"]);
+        assert_eq!(Project::parse(&added.to_json()).unwrap(), added);
+        for taken in ["video1", "c"] {
+            let e = run(&start(), json!([{"op": "add", "track": "v", "clip": {"id": taken, "type": "text", "text": "x", "duration": 1}}])).unwrap_err();
+            assert!(e[0].problem.contains("used twice"), "{e:?}");
         }
     }
 

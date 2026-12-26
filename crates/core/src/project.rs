@@ -6,7 +6,7 @@
 use crate::anim;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 pub const KINDS: &[&str] =
     &["text", "shape", "image", "video", "audio", "captions", "chart", "number", "camera", "adjust", "project", "model"];
@@ -285,17 +285,22 @@ pub fn load_inner(base: &std::path::Path, src: &str, outer: &str) -> Result<Proj
 
 /// Gives every track and clip without an id a short stable one.
 pub fn assign_ids(project: &mut Value) {
-    let mut used: Vec<String> = Vec::new();
+    let mut used: HashSet<String> = HashSet::new();
     let Some(tracks) = project.get_mut("tracks").and_then(Value::as_array_mut) else { return };
     let id_of = |v: &Value| v.get("id").and_then(Value::as_str).filter(|s| !s.is_empty()).map(String::from);
     for t in tracks.iter() {
         used.extend(id_of(t));
         used.extend(t["clips"].as_array().into_iter().flatten().filter_map(id_of));
     }
+    // Names are never given back, so each search goes on where the last one ended.
+    let mut next: HashMap<String, usize> = HashMap::new();
     let mut fresh = |stem: &str| {
-        let id = (1..).map(|n| format!("{stem}{n}")).find(|c| !used.contains(c)).expect("endless range");
-        used.push(id.clone());
-        id
+        let n = next.entry(stem.into()).or_insert(0);
+        loop {
+            *n += 1;
+            let id = format!("{stem}{n}");
+            if used.insert(id.clone()) { return id; }
+        }
     };
     for t in tracks {
         if id_of(t).is_none() { t["id"] = json!(fresh("track")); }
@@ -743,6 +748,18 @@ mod tests {
         fix(".size");
         fix(".colour");
         assert_eq!(issues.len(), 5);
+    }
+
+    #[test]
+    fn thousands_of_clips_get_names_quickly_and_in_order() {
+        let mut clips: Vec<Value> = (0..20_000).map(|i| json!({"type": "text", "text": "x", "start": i, "duration": 1})).collect();
+        clips[5]["id"] = json!("text2");
+        let mut p = json!({"arcx": 1, "tracks": [{"clips": clips}]});
+        let began = std::time::Instant::now();
+        assign_ids(&mut p);
+        let ids: Vec<&str> = p["tracks"][0]["clips"].as_array().unwrap().iter().map(|c| c["id"].as_str().unwrap()).collect();
+        assert_eq!((&ids[..7], ids[19_999]), (&["text1", "text3", "text4", "text5", "text6", "text2", "text7"][..], "text20000"));
+        assert!(began.elapsed().as_secs() < 5, "{:?}", began.elapsed());
     }
 
     #[test]

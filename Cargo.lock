@@ -10,7 +10,7 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
 name = "arcx"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "arcx-av",
  "arcx-core",
@@ -26,7 +26,7 @@ dependencies = [
 
 [[package]]
 name = "arcx-av"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "arcx-core",
  "serde",
@@ -35,7 +35,7 @@ dependencies = [
 
 [[package]]
 name = "arcx-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -44,7 +44,7 @@ dependencies = [
 
 [[package]]
 name = "arcx-draw"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "arcx-core",
  "cosmic-text",
@@ -57,7 +57,7 @@ dependencies = [
 
 [[package]]
 name = "arcx-speech"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "arcx-core",
  "serde",
@@ -66,7 +66,7 @@ dependencies = [
 
 [[package]]
 name = "arcx-stock"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "arcx-core",
  "serde",
