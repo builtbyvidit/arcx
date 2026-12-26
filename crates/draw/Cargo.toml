@@ -1,0 +1,13 @@
+[package]
+name = "arcx-draw"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+arcx-core.workspace = true
+tiny-skia.workspace = true
+cosmic-text.workspace = true
+resvg.workspace = true
+image.workspace = true
+svgtypes.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,17 @@
+[package]
+name = "arcx"
+version.workspace = true
+edition.workspace = true
+description = "A video studio that agents and people share"
+
+[dependencies]
+arcx-core.workspace = true
+arcx-draw.workspace = true
+arcx-av.workspace = true
+arcx-speech.workspace = true
+arcx-stock.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tiny_http.workspace = true
+tiny-skia.workspace = true
+image.workspace = true
