@@ -27,9 +27,9 @@ known = {}
 for k, v in best.items():
     known |= {f'{k}.time': f"{v['s']:.1f}", f'{k}.memory': gb(v['mb']), f'{k}.ratio': f"{v['s'] / best['arcx']['s']:.1f}"}
 for k, v in final['heavy'].items():
-    known |= {f'heavy.{k}.time': f"{v['seconds']:.0f}", f'heavy.{k}.memory': gb(v['mb'])}
+    known |= {f'heavy.{k}.time': f"{v['seconds']:.0f}", f'heavy.{k}.memory': gb(v['mb']), f'heavy.{k}.ratio': f"{v['seconds'] / final['heavy']['arcx']['seconds']:.1f}"}
 counts = sorted({v['n'] for v in best.values()})
-times = {1: 'once', 2: 'twice'}
+times = {1: 'once', 2: 'twice', 3: 'three times', 4: 'four times'}
 listed = lambda l: l[0] if len(l) == 1 else ', '.join(l[:-1]) + ' and ' + l[-1]
 if len(counts) == 1: known['runs'] = f'Each tool ran {times.get(counts[0], f"{counts[0]} times")}.'
 else: known['runs'] = ' '.join(f"{listed([names.get(k, k) for k in order if best[k]['n'] == n])} ran {times.get(n, f'{n} times')}." for n in reversed(counts))

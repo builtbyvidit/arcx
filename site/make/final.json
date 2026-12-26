@@ -4,17 +4,21 @@
  "github_mica": "https://github.com/builtbyvidit/mica-studio",
  "text": {
   "speed_title": "Ten seconds of film, timed",
-  "speed_text": "Each tool below made the same ten seconds at 1920 × 1080: a slowly zooming photo, a title, a counter, a line and a second title. ArcX took [arcx.time] seconds. Pycairo [pycairo.place], at [pycairo.time]. It is a drawing library and not a studio, so everything is done by hand in code.",
-  "speed_note": "Best run of each tool, and the most memory it used in any run. Shorter is faster. Other programs were running on the laptop, and more tools and second runs are still being added. A shorter time is not everything, and the table below shows what each tool can do.",
+  "speed_text": "Each tool below made the same ten seconds at 1920 × 1080: a slowly zooming photo, a title, a counter, a line and a second title. ArcX took [arcx.time] seconds. Pycairo was close, at [pycairo.time]. It is a drawing library and not a studio, so everything is done by hand in code.",
+  "speed_note": "Best run of each tool, and the most memory it used in any run. Shorter is faster. Other programs were running on the laptop, so times moved between runs. A shorter time is not everything, and the table below shows what each tool can do.",
   "heavy_text": "Ten shots of six seconds at 1920 × 1080: graded and blurred video, video cards turning in depth, glow, titles, film grain over everything, and music.",
-  "heavy_remotion": "Remotion has not finished this film in our runs so far. At least one of those failures came from another program on the laptop and not from Remotion, so there is no fair result yet.",
-  "stress_text": "Projects made to be too much, run one at a time on the same laptop.",
+  "heavy_remotion": "Both films have the same shots, titles and kinds of effect. The colours are not identical, because each tool has its own way to grade and glow. ArcX ran twice and Remotion once, and the better ArcX time is shown. The slower one was 122 seconds, on a busier laptop.",
+  "stress_text": "Projects made to be too much, run one at a time on the same laptop. Damaged, missing and empty files were refused with a message that says what is wrong.",
   "maker_note": "ArcX and Mica Studio have the same maker, who also ran these tests and wrote this page."
  },
  "heavy": {
   "arcx": {
-   "seconds": 121.7,
-   "mb": 1695
+   "seconds": 72.6,
+   "mb": 1913
+  },
+  "remotion": {
+   "seconds": 671.9,
+   "mb": 11188
   }
  },
  "must_be_faster": [
@@ -51,6 +55,10 @@
   [
    "[heavy.arcx.memory]",
    "of memory for ArcX at its highest point."
+  ],
+  [
+   "[heavy.remotion.ratio] times",
+   "as long for Remotion: [heavy.remotion.time] seconds, with up to [heavy.remotion.memory] of memory."
   ]
  ],
  "stress": [
@@ -98,18 +106,11 @@
   ]
  ],
  "not_measured": {
-  "rendiv": "Not timed yet",
-  "helios": "Not timed yet",
-  "html5-renderer": "Not timed yet",
-  "revideo": "Not timed yet",
-  "timecut": "Not timed yet",
-  "motion-canvas": "Not timed yet",
-  "manim": "Not timed yet",
   "editly": "Did not install here"
  },
  "method": [
   "How it was measured: one laptop with an Intel Core i7-1265U (12 threads), 32 GB of memory and Windows 11, in December 2026. Another computer will give other times, and the order may change.",
-  "Time is by stopwatch, from starting the command to its end. Memory is the highest total for the command and everything it started. [runs] HyperFrames ran without the graphics chip in its browser, because that kept crashing on this laptop.",
+  "Time is by stopwatch, from starting the command to its end. Memory is the highest total for the command and everything it started. [runs] Runs that failed or that our script cut short are not counted. The films show the same scene, with small differences in lettering and movement. HyperFrames ran without the graphics chip in its browser, because that kept crashing on this laptop. Revideo used its FFmpeg export, because its faster one wrote empty files here.",
   "ArcX and Mica Studio are made by the same person, the owner of this site. This comparison was made by ArcX’s maker and not by an independent tester.",
   "The forest clip, also seen in the editor picture, is from Big Buck Bunny © Blender Foundation, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Product names belong to their owners. Typeface: Epilogue, SIL Open Font License."
  ]
