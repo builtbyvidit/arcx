@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArcX video studio</title>
+<meta name="claude:search" content="Website for ArcX, a small video studio for people and AI agents. Compares it with {{others}} other video tools: measured render times and memory, a feature table, which suits AI agents, a stress test and its limits. Bold red with rendered 3D shapes. A product page and benchmark report.">
+<meta name="description" content="ArcX is a free, open-source video studio that people and AI agents share. See how it compares with {{others}} other video tools.">
+<link rel="canonical" href="https://arcx.live/"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ArcX"><meta property="og:title" content="ArcX video studio"><meta property="og:url" content="https://arcx.live/"><meta property="og:description" content="One small program for editing video by hand, by code or with an AI agent, measured against other video tools."><meta property="og:image" content="https://arcx.live/hero.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="Gold, chrome and glass shapes in a red room, drawn by ArcX">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ArcX video studio"><meta name="twitter:description" content="One small program for editing video by hand, by code or with an AI agent, measured against other video tools."><meta name="twitter:image" content="https://arcx.live/hero.jpg">
+<style>
+/* Epilogue, © 2020 The Epilogue Project Authors, SIL Open Font License 1.1, https://scripts.sil.org/OFL */
+@font-face{font-family:Epilogue;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{{font}}) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1214);--ink:light-dark(#1e1517,#fbeee9);--soft:light-dark(#6d5b5e,#c2aaa6);--line:light-dark(#e8dedc,#40302f);--red:#d8361a;--bar:light-dark(#d9cdca,#5a4644);--hot:light-dark(#d8361a,#ff6b47);--sun:#f6c324;--dark:#1e1517}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Epilogue,system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.06;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.7vw,56px);font-weight:850}h2{font-size:clamp(28px,3.5vw,44px);font-weight:800;max-width:22ch}
+h3{font-size:19px;margin:0 0 6px}p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}.band>h2+p{margin-top:16px}.band>p{max-width:72ch}h2,.band>p{margin-left:max(0px,calc((100% - 1240px)/2))!important}
+.small{font-size:14px;color:var(--soft)}.red{background:var(--red);color:#fff}.night{--line:#4a3835;background:var(--dark);color:#fbeee9}.red .small{color:#ffe1d8}.night .small{color:#c9b3af}
+.hero{position:relative;background:#e4451f;color:#fff;overflow:hidden;min-height:min(56.25vw,92vh);display:flex;flex-direction:column}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+nav{position:relative;display:flex;gap:6px 26px;align-items:center;padding:18px max(5vw,16px);font-weight:500;overflow-x:auto}nav b{flex:none;font-weight:850;font-size:25px;letter-spacing:-.03em;margin-right:auto;padding-right:16px}nav a{flex:none;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.lead{position:relative;margin:auto 0;padding:24px max(5vw,16px) 64px;max-width:min(52%,760px);width:100%}.lead p{font-size:19px;margin-top:20px;max-width:36ch}
+.go{display:inline-block;margin-top:28px;background:var(--dark);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:12px}.go:hover{background:#000}
+.bars{margin-top:32px;display:grid;gap:9px}.bar{display:grid;grid-template-columns:minmax(120px,230px) 1fr;gap:14px;align-items:center}.bar span:first-child{font-weight:500;line-height:1.25}.bar small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.bar i{display:block;height:28px;background:var(--bar);border-radius:0 7px 7px 0}.bar.us i{background:var(--hot)}.bar div{display:grid;grid-template-columns:calc((100% - 130px)*var(--w)) auto;gap:10px;align-items:center;white-space:nowrap}.bar em{font-style:normal;color:var(--soft);font-size:15px}.bar em b{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px;margin-top:32px}.big{font-weight:850;font-size:clamp(38px,5vw,62px);line-height:1;letter-spacing:-.035em;display:block;margin-bottom:10px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:32px}.strip img,.shot{width:100%;height:auto;display:block;border-radius:6px}
+.scroll{overflow-x:auto;margin-top:28px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:11px 12px 11px 0;border-bottom:1px solid var(--line)}thead th{font-size:14px;white-space:nowrap;vertical-align:bottom}.grid td:not(:first-child),.grid th:not(:first-child){text-align:center;padding-inline:8px}.grid td:first-child{min-width:230px}.grid .g td{font-weight:700;font-size:18px;padding-top:28px;text-align:left!important}.grid td small{display:block;color:var(--soft);font-size:13px;line-height:1.35;margin-top:3px;max-width:46ch}.grid td:nth-child(2),.grid th:nth-child(2){background:light-dark(#fff1ec,#35191a)}
+.y{color:var(--hot);font-weight:700}.p{color:var(--ink)}.n,.q{color:var(--soft)}
+pre{overflow-x:auto;background:#120b0c;color:#fbeee9;border-radius:12px;padding:18px;font:14px/1.55 Consolas,ui-monospace,monospace;margin:14px 0 0}ul{margin:26px 0 0;padding-left:20px;columns:2 420px;column-gap:48px}li{margin:0 0 12px;break-inside:avoid;max-width:60ch}#agents .two{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}#stress td:not(:first-child),#stress th:not(:first-child){white-space:nowrap;padding-left:14px}
+footer{padding:32px max(5vw,16px) 48px;background:var(--dark);color:#c9b3af;font-size:15px}footer p{max-width:80ch;margin-bottom:10px}
+@media(max-width:820px){.hero{min-height:0}.hero video{position:relative;order:3;aspect-ratio:1/1;height:auto}.lead{max-width:none;padding-bottom:8px}.bar{grid-template-columns:1fr;gap:3px}.strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}.grid td:first-child{min-width:150px;max-width:170px;position:sticky;left:0;background:var(--bg)}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700;font-size:16px}.stack td:nth-child(n+3)::before{content:attr(data-l)": ";color:var(--soft)}}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;margin-top:36px}.three h3{margin:0 0 8px}.three p{margin:0}.pick{margin:14px 0 0}.pick div{display:grid;grid-template-columns:190px 1fr;gap:4px 24px;padding:12px 0;border-top:1px solid var(--line)}.pick dt{font-weight:650}.pick dd{margin:0}
+@media(max-width:820px){.three{grid-template-columns:1fr;gap:28px}.pick div{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wide{max-height:min(84vh,860px);overflow:auto;border-bottom:1px solid var(--line)}.wide table{border-collapse:separate;border-spacing:0;min-width:1180px}
+.wide thead th{position:sticky;top:0;z-index:2;background:var(--bg);white-space:normal;min-width:82px;padding-top:12px}.wide td:first-child,.wide th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;width:250px;padding-right:14px}.wide thead th:first-child{z-index:3}.wide thead th:nth-child(2){background:light-dark(#fff1ec,#35191a)}
+@media(max-width:600px){.wide table{min-width:1060px}.wide td:first-child,.wide th:first-child{width:158px;min-width:158px;max-width:158px}.wide td small{font-size:12px}}
+</style></head><body>
+<header class="hero"><video id="film" src="hero.mp4" poster="hero.jpg" muted loop playsinline aria-label="Gold, chrome and glass shapes turning in a red room, drawn by ArcX"></video>
+<nav><b>ArcX</b><a href="#why">Why ArcX</a><a href="#speed">Speed</a><a href="#features">Features</a><a href="#agents">For AI</a><a href="#hands">Editing</a><a href="#tools">All tools</a><a href="#limits">Limits</a><a href="#get">Get ArcX</a></nav>
+<div class="lead"><h1>A whole video studio in one small program</h1><p>You edit on a timeline. Your AI agent edits the same film. ArcX draws it on an ordinary processor, with no browser and no graphics card.</p><a class="go" href="#speed">See how it compares</a></div></header>
+<main>
+<section class="band" id="why"><h2>{{why_title}}</h2><div class="three">{{why}}</div>
+<h3 style="margin-top:56px">{{others_title}}</h3><dl class="pick">{{others_list}}</dl></section>
+<section class="band" id="speed"><h2>{{speed_title}}</h2><p>{{speed_text}}</p><div class="bars">{{race}}</div><p class="small" style="margin-top:22px">{{speed_note}} {{maker_note}}</p>
+<div class="two">{{speed_facts}}</div></section>
+<section class="band night" id="heavy"><h2>{{heavy_title}}</h2><p>{{heavy_text}}</p><div class="two">{{heavy_facts}}</div><p style="margin-top:28px">{{heavy_remotion}}</p>
+<h3 style="margin-top:56px">{{strip_title}}</h3><div class="strip" style="margin-top:14px">{{strip}}</div><p class="small" style="margin-top:14px">{{strip_note}}</p></section>
+<section class="band" id="features"><h2>{{feature_title}}</h2><p>{{feature_text}}</p><div class="scroll wide" tabindex="0" role="region" aria-label="Feature table"><table class="grid">{{features}}</table></div><p class="small" style="margin-top:18px">{{feature_note}}</p></section>
+<section class="band red" id="agents"><h2>Which is better for an AI agent?</h2><p>{{agents_text}}</p><div class="two">{{agents}}</div></section>
+<section class="band" id="hands"><h2>Change it yourself, three ways</h2><p>All three edit the same file, so you can move between them. Undo covers every one, including what an agent did.</p>
+<img class="shot" style="margin-top:32px;border-radius:12px" src="editor.jpg" width="1600" height="900" loading="lazy" alt="ArcX's editor: media on the left, the film in the middle, settings on the right and six tracks below">
+<div class="two"><div><h3>On the timeline</h3><p><code>arcx open film.json</code> opens the editor in your browser: drag, trim, split, keyframes, colour, captions and sound.</p></div>
+<div><h3>As code, like Remotion</h3><p>With <code>arcx run film.js --watch</code>, each save updates the open editor. A script replaces the whole project, so first use <code>arcx code</code> to turn edits made by hand back into a script.</p><pre>sequence([video('beach.mp4', { for: 4 }),
+          video('town.mp4', { for: 4 })],
+         { transition: move('fade', 0.5) }),
+text(title, { for: 3, size: 140,
+              enter: move('words', 0.8) })</pre></div>
+<div><h3>From the command line</h3><p>Every edit has a command, and one line makes a video for each row of a table.</p><pre>arcx set film.json title size=140
+arcx undo film.json
+arcx export card.json -o "{{city}}.mp4"
+  --batch cities.csv</pre></div></div></section>
+<section class="band night" id="stress"><h2>{{stress_title}}</h2><p>{{stress_text}}</p><div class="two" style="align-items:start"><img class="shot" src="solids.jpg" alt="Sixteen solid shapes in eight materials, drawn by ArcX"><div class="scroll" style="margin:0"><table>{{stress}}</table></div></div></section>
+<section class="band" id="tools"><h2>{{all_title}}</h2><p>{{all_text}}</p><div class="scroll" tabindex="0" aria-label="All tools"><table class="stack">{{all}}</table></div></section>
+<section class="band red" id="limits"><h2>Where ArcX is behind</h2><ul>{{limits}}</ul></section>
+<section class="band" id="get"><h2>Get ArcX</h2><p>Free and open source, under the MIT licence. It runs on Windows and needs FFmpeg on the path. Only films written as scripts also need Node, Bun or Deno.</p>
+<div class="two"><div><h3>A first film</h3><p><!--if github_arcx--><a href="{{github_arcx}}/releases/latest">Download ArcX for Windows</a>, unpack it and open a terminal in that folder. <!--end-->The last line opens the editor in your browser.</p><pre>.\arcx new film.json
+.\arcx template film.json headline "title=Hello" --at 0
+.\arcx open film.json</pre></div>
+<div><h3>With an AI agent</h3><p>For Claude Code, with your own paths. Other agents take the same <code>arcx mcp</code> command.</p><pre>claude mcp add film -- C:\path\to\arcx.exe mcp C:\path\to\film.json</pre><!--if github_arcx--><p style="margin-top:20px"><a href="{{github_arcx}}">ArcX source on GitHub</a></p><!--end--><!--if github_mica--><p style="margin-top:8px"><a href="{{github_mica}}">Mica Studio on GitHub</a>, by the same maker and also under the MIT licence</p><!--end--></div></div></section>
+</main>
+<footer>{{method}}</footer>
+<script>{const v=document.getElementById('film'),still=matchMedia('(prefers-reduced-motion:reduce)');const play=()=>still.matches?v.pause():v.play().catch(()=>{});play();still.addEventListener('change',play);}</script>
+</body></html>

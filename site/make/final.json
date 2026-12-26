@@ -1,0 +1,116 @@
+{
+ "first_race_line": 28,
+ "github_arcx": "https://github.com/builtbyvidit/arcx",
+ "github_mica": "https://github.com/builtbyvidit/mica-studio",
+ "text": {
+  "speed_title": "Ten seconds of film, timed",
+  "speed_text": "Each tool below made the same ten seconds at 1920 × 1080: a slowly zooming photo, a title, a counter, a line and a second title. ArcX took [arcx.time] seconds. Pycairo [pycairo.place], at [pycairo.time]. It is a drawing library and not a studio, so everything is done by hand in code.",
+  "speed_note": "Best run of each tool, and the most memory it used in any run. Shorter is faster. Other programs were running on the laptop, and more tools and second runs are still being added. A shorter time is not everything, and the table below shows what each tool can do.",
+  "heavy_text": "Ten shots of six seconds at 1920 × 1080: graded and blurred video, video cards turning in depth, glow, titles, film grain over everything, and music.",
+  "heavy_remotion": "Remotion has not finished this film in our runs so far. At least one of those failures came from another program on the laptop and not from Remotion, so there is no fair result yet.",
+  "stress_text": "Projects made to be too much, run one at a time on the same laptop.",
+  "maker_note": "ArcX and Mica Studio have the same maker, who also ran these tests and wrote this page."
+ },
+ "heavy": {
+  "arcx": {
+   "seconds": 121.7,
+   "mb": 1695
+  }
+ },
+ "must_be_faster": [
+  [
+   "arcx",
+   "mica"
+  ],
+  [
+   "arcx",
+   "remotion"
+  ]
+ ],
+ "must_use_less_memory": [
+  [
+   "mica",
+   "arcx"
+  ]
+ ],
+ "speed_facts": [
+  [
+   "[mica.ratio] times",
+   "as long for Mica Studio 0.3, which also draws without a browser. It used less memory than ArcX: [mica.memory] against [arcx.memory]."
+  ],
+  [
+   "[remotion.ratio] times",
+   "as long for Remotion, which draws in a browser and used [remotion.memory]. Its time includes bundling its code from scratch."
+  ]
+ ],
+ "heavy_facts": [
+  [
+   "[heavy.arcx.time] s",
+   "for ArcX to make the 60 seconds of film."
+  ],
+  [
+   "[heavy.arcx.memory]",
+   "of memory for ArcX at its highest point."
+  ]
+ ],
+ "stress": [
+  [
+   "200 shapes on 200 tracks, all turning, 2 seconds",
+   "17.8 s",
+   "478 MB",
+   "layers200"
+  ],
+  [
+   "60 solid shapes and a moving camera, 2 seconds",
+   null,
+   null,
+   "solids60"
+  ],
+  [
+   "A 3D model of 500,000 triangles, 2 seconds",
+   null,
+   null,
+   "model500k"
+  ],
+  [
+   "Two videos with glow and grain in 4K, 3 seconds",
+   null,
+   null,
+   "film4k"
+  ],
+  [
+   "5,000 clips on 10 tracks, 10 seconds",
+   null,
+   null,
+   "clips5000"
+  ],
+  [
+   "Projects inside projects, five deep, 2 seconds",
+   null,
+   null,
+   "nested5"
+  ],
+  [
+   "One hour of film at 1280 × 720 and 10 frames a second",
+   null,
+   null,
+   "hour"
+  ]
+ ],
+ "not_measured": {
+  "rendiv": "Not timed yet",
+  "helios": "Not timed yet",
+  "html5-renderer": "Not timed yet",
+  "revideo": "Not timed yet",
+  "timecut": "Not timed yet",
+  "motion-canvas": "Not timed yet",
+  "manim": "Not timed yet",
+  "editly": "Did not install here"
+ },
+ "method": [
+  "How it was measured: one laptop with an Intel Core i7-1265U (12 threads), 32 GB of memory and Windows 11, in December 2026. Another computer will give other times, and the order may change.",
+  "Time is by stopwatch, from starting the command to its end. Memory is the highest total for the command and everything it started. [runs] HyperFrames ran without the graphics chip in its browser, because that kept crashing on this laptop.",
+  "ArcX and Mica Studio are made by the same person, the owner of this site. This comparison was made by ArcX’s maker and not by an independent tester.",
+  "The forest clip, also seen in the editor picture, is from Big Buck Bunny © Blender Foundation, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Product names belong to their owners. Typeface: Epilogue, SIL Open Font License."
+ ]
+}

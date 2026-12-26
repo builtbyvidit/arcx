@@ -1,0 +1,105 @@
+{
+ "text": {
+  "feature_title": "ArcX beside ten other tools",
+  "feature_text": "ArcX’s column was checked by running it. The others come from their own documentation, source and command help, read in December 2026. A few marks for Resolve, Premiere, Blender and CapCut rest on reviews or search results, because we could not open the maker’s page. Tell us if one is wrong.",
+  "feature_note": "“Not found” means the documents did not say, so the tool may still be able to do it. Mica Studio is a preview, and its column follows its 0.3 release. Adobe now calls Premiere Pro Adobe Premiere.",
+  "agents_text": "It depends on what your agent is good at. These are four tools with real support for agents, and the work each one suits. Resolve Studio, Descript and Blender can also be connected to an agent.",
+  "all_title": "All [tools] tools",
+  "all_text": "The last column is the time for the ten seconds above, for the tools that have been run here. The others are described from their documents.",
+  "stress_title": "Trying to break it",
+  "heavy_title": "A minute of heavy effects",
+  "strip_title": "What some of the effects look like",
+  "strip_note": "ArcX’s effects on one short clip. These pictures are not from the test film. Clip: Big Buck Bunny © Blender Foundation, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), changed with effects.",
+  "why_title": "Why choose ArcX",
+  "others_title": "Choose another tool when"
+ },
+ "agents": [
+  [
+   "ArcX",
+   "For agents that call tools, and people who want to work on the same film. 19 tools take plain values, problems come back with a suggested fix, and your undo also covers the agent. Only films written as scripts need Node.js."
+  ],
+  [
+   "HyperFrames",
+   "For agents that write web pages. It is the most complete of these for agents, with about 450 ready-made blocks, HDR and cloud rendering. It needs Node.js and draws in a browser."
+  ],
+  [
+   "Remotion",
+   "For agents that write React. It also has a timeline to edit by hand, and it can render in the cloud. Companies above three people need a paid licence."
+  ],
+  [
+   "Mica Studio",
+   "Closest to ArcX in idea: its own renderer, 19 tools and an editor. Version 0.3 has no projects inside projects, no fill-in blanks and no way to write films as code."
+  ]
+ ],
+ "limits": [
+  "No HDR. Colour is 8 bits a channel.",
+  "No motion tracking, and it cannot cut out a person without a green screen.",
+  "32 templates, where HyperFrames lists about 450 blocks and CapCut has far more.",
+  "No editing with several cameras, no shared projects for a team, no plug-ins and no phone app. Resolve and Premiere have most or all of these.",
+  "No cloud rendering. Films are made on your own computer.",
+  "3D models have no textures, bones or shadows on each other. For real 3D scenes, use Blender or Three.js.",
+  "It does not generate pictures, video or natural-sounding voices with AI.",
+  "Built and tested on Windows only. The macOS and Linux parts have never been run.",
+  "It is new, so there are few examples and no community to ask."
+ ],
+ "strip": [
+  "A forest scene graded as night, with floating points of light",
+  "The same scene in orange ink and printed dots",
+  "The scene as a tilted card over its own blurred copy",
+  "The scene with a warm grade, glow and a light leak",
+  "The scene torn by a glitch with colours drifting apart",
+  "The scene folded into a kaleidoscope"
+ ],
+ "why": [
+  [
+   "You and your agent share one film",
+   "The editor, the command line and the agent’s tools change the same project. What your agent does shows up in your timeline, marked, and one undo takes it back."
+  ],
+  [
+   "Fast on an ordinary laptop",
+   "The ten-second test film took [arcx.time] seconds. Mica Studio took [mica.ratio] times as long, Remotion [remotion.ratio] times and HyperFrames [hyperframes.ratio] times."
+  ],
+  [
+   "One small program",
+   "A 10 MB file with no installer. It draws without a browser, a graphics card or Node.js. The one thing to add is FFmpeg."
+  ],
+  [
+   "It checks the work",
+   "Before a render it lists mistakes, such as text off the screen, with a suggested fix. Afterwards it looks for black or frozen pictures, silence and wrong loudness."
+  ],
+  [
+   "Free, and yours",
+   "MIT licence, no account and no watermark. A project is one readable file on your own computer, next to its media."
+  ],
+  [
+   "Most of the kit is inside",
+   "28 caption styles, 30 transitions, 40 effects, 32 templates, colour tools, 3D, composed music, speech to text and a search for free stock media."
+  ]
+ ],
+ "others": [
+  [
+   "HyperFrames",
+   "your agent writes web pages, or you need HDR, cloud rendering or hundreds of ready-made blocks."
+  ],
+  [
+   "Remotion",
+   "your team already writes React and wants to render in the cloud."
+  ],
+  [
+   "DaVinci Resolve",
+   "you grade for a living, cut several cameras or work with a team."
+  ],
+  [
+   "CapCut",
+   "you edit on your phone or want AI-made footage."
+  ],
+  [
+   "Descript",
+   "you mostly cut talking, by editing the transcript."
+  ],
+  [
+   "Blender",
+   "you need real 3D scenes with textures and characters."
+  ]
+ ]
+}

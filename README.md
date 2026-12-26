@@ -13,7 +13,8 @@ has to be installed besides FFmpeg.
 arcx open film.json
 ```
 
-opens the editor in your browser and makes the project if it does not exist. The project is one
+opens the editor in your browser and makes the project if it does not exist. (In PowerShell, inside the
+folder that holds the program, write `.\arcx` for `arcx`.) The project is one
 readable JSON file. Media sits in the folder beside it.
 
 From a terminal:

@@ -1,0 +1,401 @@
+{
+ "arcx": 1,
+ "width": 2400,
+ "height": 1350,
+ "fps": 30,
+ "background": "linear(155, #F0522E, #D8361A)",
+ "tracks": [
+  {
+   "clips": [
+    {
+     "type": "model",
+     "body": "cylinder",
+     "material": "plastic",
+     "fill": "#F6C324",
+     "w": 260,
+     "h": 260,
+     "x": 2130,
+     "y": 250,
+     "z": -500,
+     "tiltX": 24,
+     "rotation": 28,
+     "start": 0,
+     "duration": 8,
+     "shadow": "0 60 70 #5A0E0088",
+     "keys": {
+      "tiltY": [
+       {
+        "t": 0,
+        "v": -180.0
+       },
+       {
+        "t": 8,
+        "v": 180.0,
+        "ease": "linear"
+       }
+      ],
+      "y": [
+       {
+        "t": 0,
+        "v": 268
+       },
+       {
+        "t": 4.0,
+        "v": 232,
+        "ease": "inOut"
+       },
+       {
+        "t": 8,
+        "v": 268,
+        "ease": "inOut"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "clips": [
+    {
+     "type": "model",
+     "body": "sphere",
+     "material": "clay",
+     "fill": "#FF8A5C",
+     "w": 210,
+     "h": 210,
+     "x": 1240,
+     "y": 1130,
+     "z": -300,
+     "tiltX": 0,
+     "rotation": 0,
+     "start": 0,
+     "duration": 8,
+     "shadow": "0 60 70 #5A0E0088",
+     "keys": {
+      "tiltY": [
+       {
+        "t": 0,
+        "v": -180.0
+       },
+       {
+        "t": 8,
+        "v": 180.0,
+        "ease": "linear"
+       }
+      ],
+      "y": [
+       {
+        "t": 0,
+        "v": 1110
+       },
+       {
+        "t": 4.0,
+        "v": 1150,
+        "ease": "inOut"
+       },
+       {
+        "t": 8,
+        "v": 1110,
+        "ease": "inOut"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "clips": [
+    {
+     "type": "model",
+     "body": "ring",
+     "material": "metal",
+     "fill": "#E9B949",
+     "w": 900,
+     "h": 900,
+     "x": 1660,
+     "y": 620,
+     "z": -100,
+     "tiltX": -28,
+     "rotation": 12,
+     "start": 0,
+     "duration": 8,
+     "shadow": "0 60 70 #5A0E0088",
+     "keys": {
+      "tiltY": [
+       {
+        "t": 0,
+        "v": -160.0
+       },
+       {
+        "t": 8,
+        "v": 200.0,
+        "ease": "linear"
+       }
+      ],
+      "y": [
+       {
+        "t": 0,
+        "v": 604
+       },
+       {
+        "t": 4.0,
+        "v": 636,
+        "ease": "inOut"
+       },
+       {
+        "t": 8,
+        "v": 604,
+        "ease": "inOut"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "clips": [
+    {
+     "type": "model",
+     "body": "sphere",
+     "material": "chrome",
+     "fill": "#FFFFFF",
+     "w": 330,
+     "h": 330,
+     "x": 1660,
+     "y": 620,
+     "z": 0,
+     "tiltX": 0,
+     "rotation": 0,
+     "start": 0,
+     "duration": 8,
+     "shadow": "0 60 70 #5A0E0088",
+     "keys": {
+      "tiltY": [
+       {
+        "t": 0,
+        "v": -180.0
+       },
+       {
+        "t": 8,
+        "v": 180.0,
+        "ease": "linear"
+       }
+      ],
+      "y": [
+       {
+        "t": 0,
+        "v": 604
+       },
+       {
+        "t": 4.0,
+        "v": 636,
+        "ease": "inOut"
+       },
+       {
+        "t": 8,
+        "v": 604,
+        "ease": "inOut"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "clips": [
+    {
+     "type": "model",
+     "body": "cube",
+     "material": "satin",
+     "fill": "#1E1A1B",
+     "w": 300,
+     "h": 300,
+     "x": 2130,
+     "y": 960,
+     "z": 0,
+     "tiltX": -24,
+     "rotation": 0,
+     "start": 0,
+     "duration": 8,
+     "shadow": "0 60 70 #5A0E0088",
+     "keys": {
+      "tiltY": [
+       {
+        "t": 0,
+        "v": -58.0
+       },
+       {
+        "t": 8,
+        "v": 122.0,
+        "ease": "linear"
+       }
+      ],
+      "y": [
+       {
+        "t": 0,
+        "v": 930
+       },
+       {
+        "t": 4.0,
+        "v": 990,
+        "ease": "inOut"
+       },
+       {
+        "t": 8,
+        "v": 930,
+        "ease": "inOut"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "clips": [
+    {
+     "type": "model",
+     "body": "gem",
+     "material": "glass",
+     "fill": "#CFE9FF",
+     "w": 230,
+     "h": 230,
+     "x": 1290,
+     "y": 270,
+     "z": 0,
+     "tiltX": -14,
+     "rotation": 0,
+     "start": 0,
+     "duration": 8,
+     "shadow": "0 60 70 #5A0E0088",
+     "keys": {
+      "tiltY": [
+       {
+        "t": 0,
+        "v": -180.0
+       },
+       {
+        "t": 8,
+        "v": 180.0,
+        "ease": "linear"
+       }
+      ],
+      "y": [
+       {
+        "t": 0,
+        "v": 244
+       },
+       {
+        "t": 4.0,
+        "v": 296,
+        "ease": "inOut"
+       },
+       {
+        "t": 8,
+        "v": 244,
+        "ease": "inOut"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "clips": [
+    {
+     "type": "model",
+     "body": "star",
+     "material": "plastic",
+     "fill": "#FFF3DC",
+     "w": 190,
+     "h": 190,
+     "x": 1130,
+     "y": 720,
+     "z": 100,
+     "tiltX": -10,
+     "rotation": -14,
+     "start": 0,
+     "duration": 8,
+     "shadow": "0 60 70 #5A0E0088",
+     "keys": {
+      "tiltY": [
+       {
+        "t": 0,
+        "v": -150.0
+       },
+       {
+        "t": 8,
+        "v": 210.0,
+        "ease": "linear"
+       }
+      ],
+      "y": [
+       {
+        "t": 0,
+        "v": 750
+       },
+       {
+        "t": 4.0,
+        "v": 690,
+        "ease": "inOut"
+       },
+       {
+        "t": 8,
+        "v": 750,
+        "ease": "inOut"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "clips": [
+    {
+     "type": "model",
+     "body": "cone",
+     "material": "matte",
+     "fill": "#1E1A1B",
+     "w": 220,
+     "h": 220,
+     "x": 1790,
+     "y": 1190,
+     "z": 150,
+     "tiltX": 30,
+     "rotation": -24,
+     "start": 0,
+     "duration": 8,
+     "shadow": "0 60 70 #5A0E0088",
+     "keys": {
+      "tiltY": [
+       {
+        "t": 0,
+        "v": -180.0
+       },
+       {
+        "t": 8,
+        "v": 180.0,
+        "ease": "linear"
+       }
+      ],
+      "y": [
+       {
+        "t": 0,
+        "v": 1172
+       },
+       {
+        "t": 4.0,
+        "v": 1208,
+        "ease": "inOut"
+       },
+       {
+        "t": 8,
+        "v": 1172,
+        "ease": "inOut"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
